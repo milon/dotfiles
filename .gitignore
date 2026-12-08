@@ -1,6 +1,9 @@
 # Homebrew lock is not the source of truth — inventory/Brewfile is.
 **/Brewfile.lock.json
 
+# lazy.nvim pin file — floats per machine; Lazy checker bumps it often
+config/nvim/lazy-lock.json
+
 # Generated at apply time (skhd bin stub, etc.)
 generated/*
 !generated/.gitkeep

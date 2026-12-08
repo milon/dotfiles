@@ -12,5 +12,8 @@ export DOTFILES_DIR="$DOTFILES_ROOT"
 # Plugins + shell env: ~/.config/sheldon/plugins.toml
 eval "$(sheldon source)"
 
+# Laravel CLI (https://laravel.com/docs/installation) — run: dot php
+[[ -f "$HOME/.config/laravel-cli/env.sh" ]] && . "$HOME/.config/laravel-cli/env.sh"
+
 # Per-machine overrides (untracked) — must stay last.
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"

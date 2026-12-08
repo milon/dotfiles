@@ -69,7 +69,7 @@ typeset -gA DOT_CMD_DESC=(
     [atuin]="Log in and sync shell history with Atuin Hub"
     [xcode]="Install Xcode / CLI tools"
     [mise]="Setup mise (node, python, ruby, java, go, rust)"
-    [php]="Setup PHP and Composer"
+    [php]="Setup PHP, Composer, and optionally Laravel CLI"
     [lerd]="Setup Lerd (.test sites and dashboard)"
     [clone]="Clone personal Git repositories"
     [pull]="Update all Git repositories"
@@ -85,6 +85,7 @@ typeset -gA DOT_CMD_HELP=(
     [pull]="Fetches updates for inventory repos plus this dotfiles checkout. Dirty worktrees are skipped with a warning. With --update, also runs composer update and commits/pushes lockfile bumps."
     [clone]="Clones missing repos from inventory/repos.toml into ~/Code (or code_dir). Existing repos are pulled."
     [symlinks]="Links config/ onto ~ and ~/.config per inventory/links.toml. Conflicts are backed up under ~/.local/share/dot/backup/."
+    [php]="Installs global Composer packages, then asks whether to install the Laravel CLI into ~/.laravel/bin and wire config/zshrc to its env.sh. With --yes, Laravel CLI is installed without prompting."
     [lerd]="Installs Lerd (once), parks ~/Code, refreshes completions, and keeps tracked ~/.zshrc free of Lerd snippets."
     [shell]="Runs sheldon lock so plugins.toml changes take effect."
     [precheck]="Creates ~/.zshrc.local and ~/.Brewfile.local when missing; verifies SSH keys and App Store login."
@@ -128,6 +129,7 @@ typeset -gA DOT_CMD_SHARED=(
     [git]="yes"
     [atuin]="yes"
     [precheck]="yes"
+    [php]="yes"
 )
 
 # Command-specific options only (short|long<TAB>desc, or long<TAB>desc; one per line).

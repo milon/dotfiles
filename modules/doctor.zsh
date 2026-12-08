@@ -158,6 +158,11 @@ doctor_main() {
             note_warning "$cmd not on PATH — run: dot brew && dot php"
         fi
     done
+    if command_exists laravel && laravel --version 2>/dev/null | grep -q 'Laravel CLI'; then
+        print_success "$(laravel --version 2>/dev/null | head -n 1)"
+    else
+        note_warning "Laravel CLI missing — run: dot php"
+    fi
 
     print_subsection "Lerd"
     if ! command_exists podman; then
@@ -206,7 +211,7 @@ doctor_main() {
     fi
 
     print_subsection "Essential commands on PATH"
-    typeset -a essentials=(zsh git nvim fzf atuin zoxide starship eza bat mise topgrade gum shellcheck sheldon yabai skhd lerd php composer pie podman)
+    typeset -a essentials=(zsh git nvim fzf atuin zoxide starship eza bat mise topgrade gum shellcheck sheldon yabai skhd lerd php composer pie laravel podman)
     for cmd in $essentials; do
         if command_exists "$cmd"; then
             print_success "$cmd"
