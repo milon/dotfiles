@@ -18,7 +18,7 @@ rcmd - c : open -b "com.microsoft.VSCode"         # Visual Studio Code
 rcmd - m : open -b "com.apple.MobileSMS"          # Messages
 rcmd - w : open -b "net.whatsapp.WhatsApp"        # WhatsApp
 rcmd - s : open -b "com.tinyspeck.slackmacgap"    # Slack
-rcmd - a : open -b "com.openai.codex"             # ChatGPT
+rcmd - a : open -b "com.openai.codex"             # Codex
 rcmd - l : open -b "com.linear"                   # Linear
 rcmd - p : open -b "com.jetbrains.PhpStorm"       # PhpStorm
 rcmd - n : open -b "notion.id"                    # Notion
