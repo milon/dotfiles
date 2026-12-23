@@ -84,7 +84,7 @@ cask 'bartender'                                    # Menu bar organizer
 cask 'bettercmdtab'                                 # Better cmd+tab
 cask 'aldente'                                      # Battery charge limit
 cask 'keka'                                         # Archives
-cask 'monitorcontrol'                               # External monitor control
+cask 'crisp'                                        # External monitor control (DDC, HiDPI)
 cask 'fluidvoice'                                   # Speech to text
 cask 'macos-unijoy'                                 # Unijoy Bengali keyboard
 
