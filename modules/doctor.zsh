@@ -1,5 +1,5 @@
 #!/bin/zsh
-# Aggregated health check — subsection style (matches old `dotfiles doctor`).
+# Aggregated health check — subsection style.
 set -euo pipefail
 source "${0:A:h}/_common.zsh"
 
@@ -194,14 +194,14 @@ doctor_main() {
     done
 
     print_subsection "SSH key"
-    local ssh_key_type ssh_add_ec
+    local ssh_key_type ssh_add_ec=0
     if ssh_key_type=$(detect_ssh_key); then
         print_success "Found ${ssh_key_type} key at ~/.ssh/id_${ssh_key_type}"
     else
         note_warning "No SSH key found in ~/.ssh — git/SSH-based clones will fail"
     fi
-    ssh-add -l >/dev/null 2>&1
-    ssh_add_ec=$?
+    # Non-zero is expected here, so don't let set -e end the report.
+    ssh-add -l >/dev/null 2>&1 || ssh_add_ec=$?
     if (( ssh_add_ec == 0 )); then
         print_success "ssh-agent has at least one loaded key"
     elif (( ssh_add_ec == 1 )); then

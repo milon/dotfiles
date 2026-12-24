@@ -1,8 +1,8 @@
-# Topgrade config for `dotfiles update` (and ~/.config when symlinked).
+# Topgrade config for `dot update` (and ~/.config when symlinked).
 # See: topgrade --config-reference
 
 [misc]
-# Skip pulling predefined / extra git repos (use `dotfiles pull` instead)
+# Skip pulling predefined / extra git repos (use `dot pull` instead)
 # Skip GitHub CLI extension updates
 # Skip Docker/Podman image pulls for configured containers
 # Built-in Composer step disabled — use [commands] only (avoids duplicate global update)
@@ -12,7 +12,7 @@ assume_yes = true
 cleanup = true
 
 [commands]
-"composer" = "composer self-update && composer global update"
+"composer" = "composer global update"
 
 [brew]
 greedy_cask = true

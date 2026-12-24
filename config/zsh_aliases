@@ -13,10 +13,10 @@ alias hide-files="defaults write com.apple.finder AppleShowAllFiles NO; killall 
 
 # Base64
 function encode() {
-    echo -n "${1}" | base64
+    printf '%s' "${1}" | base64
 }
 function decode() {
-    echo -n "${1}" | base64 --decode
+    printf '%s' "${1}" | base64 --decode
 }
 
 # Kill every process listening on a given port (lsof -t prints PIDs only).

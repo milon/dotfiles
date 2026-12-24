@@ -47,7 +47,7 @@ print_stream() {
     done
 }
 
-# Tree UI shared by `dot help` (matches former `dotfiles help`)
+# Tree UI used by `dot help`
 #   print_tree_header  COLOR ICON "Title"
 #   print_tree_item    COLOR PREFIX LABEL "description"
 print_tree_header() {
@@ -72,6 +72,14 @@ brew_prefix() {
     [[ -x /opt/homebrew/bin/brew ]] && { print -- /opt/homebrew; return 0; }
     [[ -x /usr/local/bin/brew ]] && { print -- /usr/local; return 0; }
     return 1
+}
+
+# Put Homebrew on PATH for this process and its children. A fresh Mac has no
+# shellenv in the shell yet. Fails when Homebrew isn't installed.
+dot_load_brew_env() {
+    local prefix
+    prefix=$(brew_prefix) || return 1
+    eval "$("$prefix/bin/brew" shellenv)"
 }
 
 detect_ssh_key() {

@@ -39,7 +39,22 @@ laravel_cli_strip_installer_zshrc() {
     rm -f "$tmp"
 }
 
+# With LARAVEL_CLI_NO_MODIFY_PATH the installer writes no env.sh, so write the
+# one zshrc sources.
+laravel_cli_ensure_env_sh() {
+    [[ -f $LARAVEL_ENV_SH ]] && return 0
+    mkdir -p "${LARAVEL_ENV_SH:h}"
+    cat > "$LARAVEL_ENV_SH" <<'EOF'
+#!/bin/sh
+case ":${PATH}:" in
+    *:"$HOME/.laravel/bin":*) ;;
+    *) export PATH="$HOME/.laravel/bin:$PATH" ;;
+esac
+EOF
+}
+
 laravel_cli_ensure_zshrc() {
+    laravel_cli_ensure_env_sh
     laravel_cli_strip_installer_zshrc
     local tracked="${DOTFILES_ROOT}/config/zshrc"
     [[ -f $tracked ]] || tracked="${HOME}/.zshrc"
@@ -74,7 +89,7 @@ laravel_cli_ensure_zshrc() {
 
 php_install_laravel_cli() {
     print_step "Installing Laravel CLI..."
-    if LARAVEL_CLI_NO_MODIFY_PATH=1 curl -fsSL https://laravel.com/install.sh | sh; then
+    if curl -fsSL https://laravel.com/install.sh | LARAVEL_CLI_NO_MODIFY_PATH=1 sh; then
         print_success "Laravel CLI installed → ${LARAVEL_BIN_DIR}/laravel"
     else
         print_error "Laravel CLI install failed"

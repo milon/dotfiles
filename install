@@ -19,9 +19,11 @@ fi
 chmod +x "$DOTFILES_ROOT/bin/dot" "$DOTFILES_ROOT/bin/yabai-"* 2>/dev/null || true
 
 print_section "Bootstrap"
-if ! command_exists brew; then
+# Every later step needs brew on PATH, and it inherits this process's PATH.
+if ! dot_load_brew_env; then
     print_step "Installing Homebrew first..."
     zsh "$DOTFILES_ROOT/modules/brew.zsh" apply
+    dot_load_brew_env || { print_error "Homebrew not found after install"; exit 1; }
 fi
 
 # Xcode CLT before the rest

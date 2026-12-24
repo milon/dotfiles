@@ -30,7 +30,7 @@ brew 'bat'                                          # Cat with syntax highlighti
 brew 'ripgrep'                                      # Faster grep
 brew 'fastfetch'                                    # System info
 brew 'gum'                                          # Shell scripting utilities
-brew 'shellcheck'                                   # Bash lint (dotfiles lint / pre-commit / CI)
+brew 'shellcheck'                                   # Bash lint (dot lint / pre-commit / CI)
 
 # Formulae — languages
 brew 'mise'                                         # Polyglot version manager (node, python, ruby, java, go, rust)
@@ -52,7 +52,7 @@ brew 'lerd'                                         # .test sites and dashboard 
 brew 'typst'                                        # Typesetting
 
 # Formulae — desktop
-brew 'topgrade'                                     # Unified upgrade runner (dotfiles update)
+brew 'topgrade'                                     # Unified upgrade runner (dot update)
 brew 'mas'                                          # Mac App Store CLI
 brew 'btop'                                         # System monitor
 brew 'duti'                                         # Default URL handler (Chrome for http/https)
